@@ -1,13 +1,13 @@
 {
- "hora": "2026-12-07T20:46-03:00",
+ "hora": "2026-12-08T18:58-03:00",
  "publicado": true,
  "resumen": {
-  "duracion_min": 46.6,
-  "eventos": 2173,
-  "extraidas": 665,
-  "nuevas": 1612,
+  "duracion_min": 31.5,
+  "eventos": 2274,
+  "extraidas": 612,
+  "nuevas": 1527,
   "postergadas": 0,
-  "recolectadas": 2527
+  "recolectadas": 2588
  },
- "ultimo_diario": "2026-12-07"
+ "ultimo_diario": "2026-12-08"
 }
