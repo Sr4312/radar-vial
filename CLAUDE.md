@@ -304,6 +304,21 @@ Reglas del historial y de la corrida (revisión del 20-11-2026; pruebas en `test
   `.claude/launch.json` sirve `salida/historico/` en el puerto 8002. No comparar a través del 8-11: la mayor parte
   del cambio en cantidad es por la caída de notas con texto, no por los siniestros.
 
+## Comparación con la ANSV (10-12-2026)
+- `scripts/comparar_ansv.py [carpeta_datos] [referencia.json] [carpeta_salida]` cruza `docs/data` con el informe
+  preliminar de siniestralidad fatal de la ANSV (ene-sep 2026, datos al 5/11, sin CABA), transcripto a mano en
+  `data/referencias/ansv_2026_ene-sep.json` (provincias y meses suman los totales). Escribe
+  `salida/comparacion_ansv/index.html`; `radar-vial-comparacion` lo sirve en el puerto 8003. Para un informe nuevo:
+  otro JSON con la misma forma y revisar los textos del script, que están escritos para estos datos.
+- Los períodos no se superponen: ritmo por día (solo la corrida diaria) y proporciones sobre datos válidos (todo el
+  registro), nunca totales; CABA afuera de los dos lados; provincias por siniestros fatales (la ANSV ajusta x1,3 las
+  víctimas de Buenos Aires y Mendoza). Equivalencias: noche y madrugada = nocturno; rural = vías urbanas; atropello
+  sin peatón = colisión; despiste se compara con choque.
+- Resultado con los datos del 8-12: con texto 9,8 muertes por día contra 10,4 de la ANSV; con los de solo titulares,
+  19,1. Horario casi igual (52% nocturno contra 53%); la prensa muestra más rutas nacionales y autopistas, y menos
+  Tucumán y Buenos Aires. Muchas caídas de moto quedan como `despiste` (25 de 65). No se puede comparar el tipo de
+  usuario de la víctima: la ficha registra vehículos, no quién murió.
+
 ## Decisiones que no hay que romper
 - **Links de Google News**: no se decodifican con el servicio interno de Google (no documentado; el entorno lo
   bloqueó y es frágil). Se resuelven por título contra el sitemap de noticias o el RSS del propio medio y, si no
