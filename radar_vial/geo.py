@@ -8,12 +8,19 @@ Para cada ficha de siniestro se busca, en este orden:
 Si la nota no dice la provincia pero sí la localidad, y Georef la encuentra en una sola provincia (o en la del
 medio), la provincia se completa y queda marcada `provincia_inferida`.
 Las respuestas de Georef se guardan en data/cache/georef.json (no cambian de un día para otro).
+
+Georef se cae: del 6 al 10-12-2026 respondió error 522 o nada, y cada consulta esperaba 25 s tres veces. Tres
+corridas diarias se quedaron ahí hasta el límite de 75 minutos. Por eso cada consulta espera poco y no se
+reintenta, tras `FALLAS_PARA_CORTAR` fallas seguidas no se consulta más en esa corrida, y las fichas que se
+resolvieron con alguna consulta sin respuesta quedan `pendiente` y se vuelven a mirar en las corridas siguientes.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
+import time
 
 from . import config
 from .texto import normalizar
@@ -21,43 +28,65 @@ from .texto import normalizar
 ARCHIVO = config.DIR_CACHE / "georef.json"
 BASE = "https://apis.datos.gob.ar/georef/api"
 _CAMPOS_LOC = "id,nombre,departamento.id,departamento.nombre,provincia.id,provincia.nombre,centroide"
+TIMEOUT_SEGUNDOS = 10      # Georef responde en menos de 1 s cuando anda
+FALLAS_PARA_CORTAR = 3     # fallas seguidas (sin respuesta o error del servidor) para darla por caída
 
 _CAPITAL = re.compile(r"^(la\s+)?(ciudad\s+)?capital(\s+\w+)?$")
 _PREFIJOS = re.compile(r"^(la\s+)?(ciudad|localidad|paraje|pueblo|zona|barrio)\s+(de\s+)?", re.I)
 
 
 class Georef:
-    def __init__(self, red=None, archivo=ARCHIVO):
+    def __init__(self, red=None, archivo=ARCHIVO, limite: float | None = None):
+        """`limite`: momento (`time.monotonic()`) a partir del cual ya no se sale a la red en esta corrida."""
         self.archivo = archivo
         self.red = red
+        self.limite = limite
         self._cache: dict[str, list] = json.loads(archivo.read_text(encoding="utf-8")) if archivo.exists() else {}
         self._lock = threading.Lock()
         self.consultas = 0
+        self.fallas = 0        # consultas que quedaron sin respuesta en esta corrida
+        self._seguidas = 0
+        self.caida = False     # verdadero: no se consulta más en esta corrida
 
     def _consultar(self, recurso: str, **params) -> list[dict]:
         clave = recurso + "?" + "&".join(f"{k}={params[k]}" for k in sorted(params))
         with self._lock:
             if clave in self._cache:
                 return self._cache[clave]
+        if self.caida or (self.limite is not None and time.monotonic() >= self.limite):
+            with self._lock:
+                self.fallas += 1
+            return []
         if self.red is None:
             from .red import Red
 
-            self.red = Red(pausa=0.2)
+            self.red = Red(pausa=0.2, timeout=TIMEOUT_SEGUNDOS, reintentos=0)
+        datos, sin_respuesta = None, True
         try:
             r = self.red.get(f"{BASE}/{recurso}", params=params)
-            datos = r.json().get(recurso, []) if r.ok else None
+            if r.ok:
+                datos = r.json().get(recurso, [])
+            # un 4xx es un pedido que Georef no acepta (nombre raro): no dice nada sobre si el servicio anda
+            sin_respuesta = datos is None and (r.status_code >= 500 or r.status_code == 429)
         except Exception:  # noqa: BLE001 - sin Georef la ficha queda sin normalizar, no se cae la corrida
-            datos = None
-        if datos is None:
-            return []
+            pass
         with self._lock:
-            self._cache[clave] = datos
-            self.consultas += 1
-        return datos
+            if datos is not None:
+                self._cache[clave] = datos
+                self.consultas += 1
+                self._seguidas = 0
+            elif sin_respuesta:
+                self.fallas += 1
+                self._seguidas += 1
+                if self._seguidas >= FALLAS_PARA_CORTAR:
+                    self.caida = True
+        return datos or []
 
     def guardar(self) -> None:
         self.archivo.parent.mkdir(parents=True, exist_ok=True)
-        self.archivo.write_text(json.dumps(self._cache, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        tmp = self.archivo.with_name(self.archivo.name + ".tmp")   # una corrida cortada no deja el archivo por la mitad
+        tmp.write_text(json.dumps(self._cache, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+        os.replace(tmp, self.archivo)
 
     # ------------------------------------------------------------------ búsquedas
 
@@ -178,13 +207,37 @@ def normalizar_ficha(f: dict, georef: Georef, provincia_medio: str | None = None
             "provincia_inferida": False}
 
 
+def _hay_que_mirar(f: dict) -> bool:
+    """Fichas sin `geo`, sin lugar o resueltas con Georef sin responder. También las que quedaron a nivel provincia
+    teniendo un lugar: así se recuperan las del 6 al 8-12-2026, que se resolvieron con Georef caída antes de que
+    existiera la marca `pendiente`. Si Georef ya había respondido, la respuesta está en caché: no sale a la red y
+    da lo mismo (comprobado el 10-12-2026 con las 577 fichas en ese caso)."""
+    geo = f.get("geo")
+    if geo is None or geo.get("nivel") == "ninguno" or geo.get("pendiente"):
+        return True
+    return geo.get("nivel") == "provincia" and bool(f.get("localidad") or f.get("departamento"))
+
+
 def completar_notas(notas, georef: Georef, forzar: bool = False) -> int:
-    """Agrega `geo` a las fichas de siniestro que no lo tienen. Devuelve cuántas normalizó."""
+    """Agrega `geo` a las fichas de siniestro que no lo tienen y vuelve a mirar las que quedaron sin resolver
+    (`_hay_que_mirar`). Devuelve cuántas fichas quedaron con un `geo` nuevo o distinto."""
     hechas = 0
     for n in notas.todas():
         for f in n.get("siniestros") or []:
-            # las que quedaron sin lugar se reintentan (las respuestas de Georef están en caché)
-            if forzar or "geo" not in f or f["geo"].get("nivel") == "ninguno":
-                f["geo"] = normalizar_ficha(f, georef, n.get("provincia_medio"), n.get("provincias_busqueda"))
+            if not (forzar or _hay_que_mirar(f)):
+                continue
+            fallas = georef.fallas
+            geo = normalizar_ficha(f, georef, n.get("provincia_medio"), n.get("provincias_busqueda"))
+            if georef.fallas > fallas:
+                if "geo" in f and not _hay_que_mirar(f):
+                    continue                  # con `forzar` y Georef caída no se pisa una ubicación buena
+                geo["pendiente"] = True   # alguna consulta quedó sin respuesta: se vuelve a mirar otro día
+            if geo != f.get("geo"):
+                f["geo"] = geo
                 hechas += 1
     return hechas
+
+
+def pendientes(notas) -> int:
+    """Fichas cuya ubicación quedó a medias porque Georef no respondió."""
+    return sum(1 for n in notas.todas() for f in n.get("siniestros") or [] if (f.get("geo") or {}).get("pendiente"))

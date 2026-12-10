@@ -87,19 +87,28 @@ class _TitulosEnCache:
         return (datos or {}).get("titulo") or defecto
 
 
-def geo_y_eventos(notas: Notas, claude: Claude | None, log=log_consola) -> list[dict]:
-    """Normaliza la geografía de las fichas nuevas y rehace los eventos (conservando ids)."""
-    from .eventos import armar_eventos
-    from .geo import Georef, completar_notas
+def geo_y_eventos(notas: Notas, claude: Claude | None, log=log_consola, limite: float | None = None) -> list[dict]:
+    """Normaliza la geografía de las fichas nuevas y rehace los eventos (conservando ids).
 
-    georef = Georef()
-    hechas = completar_notas(notas, georef)
-    georef.guardar()
+    `limite` (`time.monotonic()`): pasado ese momento no se consulta más a Georef ni se preguntan desempates; la
+    etapa termina con lo que tiene y lo que falta queda para la próxima corrida."""
+    from .eventos import armar_eventos
+    from .geo import Georef, completar_notas, pendientes
+
+    georef = Georef(limite=limite)
+    try:
+        hechas = completar_notas(notas, georef)
+    finally:
+        georef.guardar()
     notas.guardar()
     if hechas:
         log(f"Georef: {hechas} fichas normalizadas ({georef.consultas} consultas nuevas a la API).")
+    if georef.fallas:
+        motivo = "no responde" if georef.caida else "no respondió algunas consultas"
+        log(f"Georef {motivo}: {pendientes(notas)} fichas quedan con la ubicación pendiente (a nivel provincia) "
+            f"y se vuelven a mirar en la próxima corrida.")
     en_paralelo = config.general()["limites"].get("desempates_en_paralelo", 1)
-    return armar_eventos(notas, claude, titulos=_TitulosEnCache(), log=log, en_paralelo=en_paralelo)
+    return armar_eventos(notas, claude, titulos=_TitulosEnCache(), log=log, en_paralelo=en_paralelo, limite=limite)
 
 
 def guardar_pendientes(items: list[dict]) -> None:
@@ -164,6 +173,7 @@ def correr_diario(publicar: bool = True, log=log_consola, tope: int | None = Non
     # Cuánto tarda cada etapa (minutos): queda en el resumen de la corrida y en data/costos.jsonl
     tiempos: dict[str, float] = {}
     reloj = [time.monotonic()]
+    reloj_inicio = reloj[0]
 
     def etapa_lista(nombre: str) -> None:
         ahora = time.monotonic()
@@ -342,15 +352,26 @@ def correr_diario(publicar: bool = True, log=log_consola, tope: int | None = Non
     guardar_avance(final=True)
     etapa_lista("extraccion")
 
-    # 7. Geografía y eventos
-    eventos = geo_y_eventos(notas, claude, log=log)
-    etapa_lista("geografia_y_eventos")
+    from .geo import pendientes as geo_pendientes
 
-    # 8. Datos del tablero: docs/data/ (o salida/vista_previa/ con --sin-publicar)
-    from .agregados import publicar as publicar_tablero
+    # 7. Geografía y eventos. Con presupuesto de tiempo: el 6 y el 9-12-2026 Georef estaba caída y tres corridas
+    #    se quedaron en esta etapa hasta que Actions las cortó a los 75 minutos, sin publicar ni anotar el costo.
+    minutos = conf["limites"].get("minutos_para_consultas")
+    limite = None if not minutos else reloj_inicio + minutos * 60
+    try:
+        eventos = geo_y_eventos(notas, claude, log=log, limite=limite)
+        etapa_lista("geografia_y_eventos")
 
-    publicar_tablero(publicar_en_docs=publicar, log=log)
-    etapa_lista("tablero")
+        # 8. Datos del tablero: docs/data/ (o salida/vista_previa/ con --sin-publicar)
+        from .agregados import publicar as publicar_tablero
+
+        publicar_tablero(publicar_en_docs=publicar, log=log)
+        etapa_lista("tablero")
+    except BaseException:
+        # lo extraído ya está guardado; que quede anotado lo que costó la corrida aunque no termine
+        etapa = "tablero" if "geografia_y_eventos" in tiempos else "geografia_y_eventos"
+        registro.guardar(extra={"notas": {"interrumpida": True, "etapa": etapa, **conteo, "tiempos_min": tiempos}})
+        raise
 
     # Salud de la corrida: si falló más de la mitad de una etapa (API caída, sin crédito, Google News bloqueado),
     # la corrida no cuenta como hecha y el próximo intento del día la repite.
@@ -366,7 +387,7 @@ def correr_diario(publicar: bool = True, log=log_consola, tope: int | None = Non
     resumen = {
         "recolectadas": len(items), "nuevas": len(nuevos), "relevantes_filtro": len(relevantes),
         "extraidas": len(para_extraer), "postergadas": len(postergadas), "reintentos": len(reintentos),
-        **conteo, "eventos": len(eventos),
+        **conteo, "eventos": len(eventos), "geo_pendientes": geo_pendientes(notas),
         "sin_evaluar": sin_evaluar, "incompleta": "; ".join(problemas) or None,
         "duracion_min": round((datetime.now(timezone.utc) - inicio).total_seconds() / 60, 1),
         "tiempos_min": tiempos,

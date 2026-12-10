@@ -83,5 +83,10 @@ limites:
   # 26-11-2026: hasta 72% más consultas pagas para ahorrar unos 3 minutos). Subirlo solo si el tiempo importa
   # más que el costo.
   desempates_en_paralelo: 1
+  # Minutos desde el comienzo de la corrida diaria tras los cuales ya no se consulta a Georef ni se preguntan
+  # desempates: la corrida cierra con lo que tiene (lo que falta queda para la próxima) y llega a publicar antes de
+  # que Actions la corte a los 75 minutos. Después del límite quedan la agrupación sin consultas y el tablero
+  # (1 a 3 minutos). Sin este valor, o con 0, no hay límite.
+  minutos_para_consultas: 60
   # Caracteres del texto de la nota que se mandan a la extracción (las notas largas se cortan al final)
   max_caracteres_texto: 12000

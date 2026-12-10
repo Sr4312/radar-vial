@@ -58,7 +58,8 @@ la carga de config, el historial y los lectores de feeds; acá no hay mails.
   `inferida_de`) si la localidad está en una sola provincia o en la del medio; si no hay localidad, de la
   provincia del medio (si las búsquedas no la contradicen) o de la única provincia por cuyas búsquedas de
   Google News llegó la nota (`provincias_busqueda`, guardado en cada nota). Caché en `data/cache/georef.json`.
-  Se guarda en cada ficha (`geo`); las de nivel "ninguno" se reintentan en cada corrida.
+  Se guarda en cada ficha (`geo`); las de nivel "ninguno" y las `pendiente` se reintentan en cada corrida
+  (ver "Georef caída y corridas cortadas").
 - `radar_vial/eventos.py` - `agrupar`: fichas en orden de publicación, candidatos de ±2 días (índice por fecha),
   `comparar` da (compatibles, puntaje). Reglas de conteo del 20-11-2026 (tras una revisión que encontró 6 de 41
   muertes duplicadas; quedaron 217 siniestros y 37): (1) nota de seguimiento = fecha aproximada posterior, hasta
@@ -262,6 +263,36 @@ Reglas del historial y de la corrida (revisión del 20-11-2026; pruebas en `test
   con error y no marca el día (el siguiente intento del cron la repite). Con `--tope` tampoco se marca.
 - El cupo de contexto no pasa de un tercio del tope. En Actions la caché de textos se guarda aunque el job falle
   (`actions/cache/restore` + `actions/cache/save` con `always()`).
+
+## Georef caída y corridas cortadas (10-12-2026)
+- Qué pasó: Georef (apis.datos.gob.ar) dejó de responder el 6-12-2026 (error 522 a los 20 s, o nada). Cada consulta
+  esperaba 25 s tres veces y las fallas no se guardan, así que tres corridas (dos el 6-12, una el 9-12) se quedaron
+  en `geo.completar_notas` hasta que Actions cortó el paso a los 75 minutos. La pista: el registro termina en
+  "Reintentos..." y las fichas de esa corrida quedan sin `geo`. No fueron los desempates.
+- Qué se perdió: nada de lo pagado (las notas extraídas ya estaban guardadas), pero el gasto de esas corridas no
+  quedó en `data/costos.jsonl` (unas 1.470 notas, estimado USD 7 a 8) y esos días no se agrupó ni se publicó. Las
+  corridas del 7 y el 8-12 sí terminaron porque Georef respondía error rápido: dejaron unas 470 fichas a nivel
+  provincia aunque tenían localidad.
+- Arreglo en `geo.py`: 10 s por consulta y sin reintentos (`TIMEOUT_SEGUNDOS`); tras 3 fallas seguidas
+  (`FALLAS_PARA_CORTAR`) no se consulta más en esa corrida (`Georef.caida`); un 4xx no cuenta como caída. La ficha
+  resuelta con alguna consulta sin respuesta lleva `geo.pendiente` y se vuelve a mirar en cada corrida, igual que
+  las de nivel "ninguno" y las de nivel "provincia" que tienen localidad o departamento (`_hay_que_mirar`: gratis
+  si Georef ya había respondido, porque está en caché; comprobado que da lo mismo en 577 fichas). Medido con los
+  datos reales y Georef caída: 33 s en vez de más de 50 min, 584 fichas pendientes.
+- Presupuesto de tiempo: `limites.minutos_para_consultas` (60, contados desde el comienzo de la corrida). Pasado
+  ese momento no se consulta a Georef ni se preguntan desempates (`Georef.limite`, `Desempate.limite`): lo dudoso
+  queda como siniestro aparte, **sin anotar decisión**, y se pregunta en la corrida siguiente. La corrida publica y
+  marca el día. El registro avisa ("casos dudosos quedaron sin preguntar", "Georef no responde") y el resumen trae
+  `geo_pendientes`.
+- Corrida cortada: las decisiones de desempate se guardan cada 25 (`Desempate.GUARDAR_CADA`) y al cortarse
+  (`armar_eventos`, con archivo temporal); el costo se anota también si se corta en geografía, eventos o tablero
+  (`interrumpida` y `etapa` en costos.jsonl). `diario` trata SIGTERM como Ctrl+C y el workflow lo lanza con
+  `exec`, para que la señal de Actions llegue a Python. **Esto último no se probó en Actions**: lo que protege de
+  verdad es que la corrida ya no se cuelga.
+- Desempates: medido en seco el 10-12-2026, de 263 preguntas pendientes solo 10 eran repetidas (4%); crecen con las
+  fichas nuevas (el 7-12 hubo 569 porque juntó las fichas de las dos corridas cortadas del 6-12), no por decisiones
+  que no se reconocen. 223 de las 263 llevan el máximo de 6 candidatos. La agrupación en seco de 8.207 fichas tardó
+  75 s en esta computadora: crece con la historia, mirar si pasa de unos minutos.
 
 ## Recuperación histórica (20-11-2026: del 18-10 al 17-11)
 - `python -m radar_vial historico recolectar|procesar|eventos|tablero|estado`. Usa la **cuenta de Claude** con

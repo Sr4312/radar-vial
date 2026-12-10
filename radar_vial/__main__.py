@@ -150,6 +150,14 @@ def cmd_diario(args) -> None:
     if args.si_no_corrio_hoy and estado.corrio_hoy():
         log(f"La corrida de hoy ({estado.hoy().isoformat()}) ya se hizo: no hay nada que hacer.")
         return
+    # Si el sistema pide terminar (Actions al cortar el paso), que la corrida alcance a guardar su avance y su
+    # costo: SIGTERM pasa a comportarse como Ctrl+C, que ya lo hace.
+    import signal
+
+    def _terminar(*_):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _terminar)
     try:
         resumen = correr_diario(publicar=not args.sin_publicar, log=log, tope=args.tope)
     except ErrorClaude as exc:
