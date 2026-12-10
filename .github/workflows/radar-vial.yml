@@ -121,7 +121,8 @@ jobs:
             case "$TOPE" in (*[!0-9]*) echo "::error::El tope tiene que ser un número"; exit 1;; esac
             ARGS="$ARGS --tope $TOPE"
           fi
-          python -m radar_vial diario $ARGS
+          # exec: Python pasa a ser el proceso del paso y recibe la señal si Actions lo corta (así guarda su avance)
+          exec python -m radar_vial diario $ARGS
 
       - name: Guardar historial y tablero
         id: guardar

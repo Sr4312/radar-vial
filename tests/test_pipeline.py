@@ -85,8 +85,14 @@ def entorno(tmp_path, monkeypatch):
     monkeypatch.setattr(agregados, "publicar", lambda **kw: None)   # no tocar docs/data
 
     # eventos en la carpeta temporal y sin Georef (las fichas sin geo se comparan igual)
-    monkeypatch.setattr(pipeline, "geo_y_eventos", lambda notas, claude, log=None: armar_eventos(
-        notas, None, log=lambda *a: None, archivo=tmp_path / "eventos.jsonl", archivo_decisiones=tmp_path / "dec.json"))
+    def _geo_y_eventos(notas, claude, log=None, limite=None):
+        estado["limite_eventos"] = limite
+        if estado.get("cortar_en_eventos"):
+            raise KeyboardInterrupt   # Actions corta el paso mientras se agrupa
+        return armar_eventos(notas, None, log=lambda *a: None, archivo=tmp_path / "eventos.jsonl",
+                             archivo_decisiones=tmp_path / "dec.json")
+
+    monkeypatch.setattr(pipeline, "geo_y_eventos", _geo_y_eventos)
 
     class _Resolvedor:
         def __init__(self, red):
@@ -338,3 +344,27 @@ def test_corrida_incompleta_o_con_tope_no_marca_el_dia(monkeypatch):
     assert marcas == []
     cli.cmd_diario(args)
     assert len(marcas) == 1
+
+
+def test_si_la_corrida_se_corta_en_los_eventos_queda_anotado_lo_que_costo(entorno):
+    """El 6 y el 9-12-2026 tres corridas se cortaron en esta etapa y su gasto no quedó en costos.jsonl."""
+    entorno["cortar_en_eventos"] = True
+    with pytest.raises(KeyboardInterrupt):
+        pipeline.correr_diario(log=lambda *a: None)
+    costos = [json.loads(x) for x in (entorno["tmp"] / "costos.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert len(costos) == 1 and costos[0]["costo_total_usd"] > 0
+    assert costos[0]["notas"]["interrumpida"] is True and costos[0]["notas"]["etapa"] == "geografia_y_eventos"
+    assert costos[0]["notas"]["siniestro"] == 2
+    # y lo extraído no se pierde
+    assert set(Notas(entorno["tmp"] / "notas.jsonl").por_id) == {"n_a", "n_b"}
+
+
+def test_la_etapa_de_eventos_recibe_el_limite_de_tiempo_de_la_corrida(entorno, monkeypatch):
+    import time
+
+    antes = time.monotonic()
+    r = pipeline.correr_diario(log=lambda *a: None)
+    minutos = pipeline.config.general()["limites"]["minutos_para_consultas"]
+    assert 0 < minutos < 75   # tiene que cerrar antes de que Actions corte el paso (timeout-minutes: 75)
+    assert antes + minutos * 60 <= entorno["limite_eventos"] <= time.monotonic() + minutos * 60
+    assert r["geo_pendientes"] == 0

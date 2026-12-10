@@ -106,3 +106,105 @@ def test_provincia_por_pistas_del_medio_o_de_la_busqueda(tmp_path):
     # si el medio y las búsquedas no coinciden, o hay varias búsquedas, no se adivina
     assert normalizar_ficha(sin_nada, g, provincia_medio="70", provincias_busqueda=["18"])["nivel"] == "ninguno"
     assert normalizar_ficha(sin_nada, g, provincias_busqueda=["18", "54"])["nivel"] == "ninguno"
+
+
+# ------------------------------------------------------------------ Georef caída (6 al 10-12-2026)
+
+class _Notas:
+    def __init__(self, fichas):
+        self.nota = {"provincia_medio": None, "provincias_busqueda": None, "siniestros": fichas}
+
+    def todas(self):
+        return [self.nota]
+
+
+class _RedCaida:
+    """Responde como Georef del 6 al 10-12-2026: error del servidor (o `estado` 400: pedido que no acepta)."""
+
+    def __init__(self, estado=522):
+        self.estado, self.pedidos = estado, 0
+
+    def get(self, *a, **kw):
+        from types import SimpleNamespace
+
+        self.pedidos += 1
+        return SimpleNamespace(ok=False, status_code=self.estado)
+
+
+def _georef_con_provincias(tmp_path, red, **kw):
+    g = Georef(red=red, archivo=tmp_path / "georef.json", **kw)
+    for prov in ("42", "50"):   # las provincias ya están en la caché: se consultaron en las primeras corridas
+        g._cache[f"provincias?campos=id,nombre,centroide&id={prov}&max=1"] = [
+            {"id": prov, "nombre": "X", "centroide": {"lat": -35.0, "lon": -65.0}}]
+    return g
+
+
+def test_georef_caida_se_deja_de_consultar_y_las_fichas_quedan_pendientes(tmp_path):
+    from radar_vial.geo import FALLAS_PARA_CORTAR, completar_notas, pendientes
+
+    red = _RedCaida()
+    g = _georef_con_provincias(tmp_path, red)
+    notas = _Notas([{"provincia_id": "50", "localidad": f"Pueblo {i}"} for i in range(40)])
+    assert completar_notas(notas, g) == 40
+    # no se insiste: tras unas pocas fallas seguidas no se sale más a la red (antes, 25 s tres veces por consulta)
+    assert red.pedidos == FALLAS_PARA_CORTAR and g.caida
+    fichas = notas.nota["siniestros"]
+    assert all(f["geo"]["nivel"] == "provincia" and f["geo"]["pendiente"] and f["geo"]["provincia_id"] == "50" for f in fichas)
+    assert pendientes(notas) == 40
+    # las fallas no se guardan como respuesta
+    assert not any(k.startswith("localidades") for k in g._cache)
+
+
+def test_las_pendientes_se_resuelven_cuando_georef_vuelve(tmp_path):
+    from radar_vial.geo import completar_notas, pendientes
+
+    notas = _Notas([{"provincia_id": "50", "localidad": "Santa Rosa"}, {"provincia_id": None, "localidad": "Mocoretá"}])
+    assert completar_notas(notas, _georef_con_provincias(tmp_path, _RedCaida())) == 2
+    assert pendientes(notas) == 2 and notas.nota["siniestros"][1]["geo"]["nivel"] == "ninguno"
+    g = GeorefFalso(tmp_path)
+    assert completar_notas(notas, g) == 2
+    a, b = (f["geo"] for f in notas.nota["siniestros"])
+    assert a["nivel"] == "localidad" and a["localidad_id"] == "50112060" and "pendiente" not in a
+    assert b["provincia_id"] == "18" and b["provincia_inferida"] and "pendiente" not in b
+    assert pendientes(notas) == 0
+
+
+def test_fichas_a_nivel_provincia_con_lugar_se_vuelven_a_mirar(tmp_path):
+    """Las del 6 al 8-12-2026 quedaron a nivel provincia sin la marca `pendiente`: también se recuperan."""
+    from radar_vial.geo import completar_notas
+
+    g = GeorefFalso(tmp_path)
+    vieja = {"provincia_id": "50", "localidad": "Santa Rosa", "geo": normalizar_ficha({"provincia_id": "50", "localidad": None}, g)}
+    resuelta = {"provincia_id": "42", "localidad": "Santa Rosa", "geo": normalizar_ficha({"provincia_id": "42", "localidad": "Santa Rosa"}, g)}
+    sin_lugar = {"provincia_id": "42", "localidad": None, "geo": normalizar_ficha({"provincia_id": "42", "localidad": None}, g)}
+    assert vieja["geo"]["nivel"] == "provincia"
+    g.pedidos.clear()
+    assert completar_notas(_Notas([vieja, resuelta, sin_lugar]), g) == 1
+    assert vieja["geo"]["nivel"] == "localidad" and vieja["geo"]["localidad_id"] == "50112060"
+    # las que ya tienen localidad, o no tienen lugar que buscar, no se tocan
+    assert not any("42" in p for p in g.pedidos)
+    # y si no hay nada nuevo que resolver, no cuenta como cambio
+    assert completar_notas(_Notas([vieja, resuelta, sin_lugar]), g) == 0
+
+
+def test_un_pedido_que_georef_no_acepta_no_la_da_por_caida(tmp_path):
+    from radar_vial.geo import completar_notas
+
+    red = _RedCaida(estado=400)
+    g = _georef_con_provincias(tmp_path, red)
+    notas = _Notas([{"provincia_id": "50", "localidad": f"Pueblo {i}"} for i in range(6)])
+    completar_notas(notas, g)
+    assert not g.caida and g.fallas == 0 and red.pedidos == 12   # localidad y departamento de cada una
+    assert all("pendiente" not in f["geo"] for f in notas.nota["siniestros"])
+
+
+def test_pasado_el_limite_de_tiempo_no_se_consulta_a_georef(tmp_path):
+    import time
+
+    from radar_vial.geo import completar_notas
+
+    red = _RedCaida()
+    g = _georef_con_provincias(tmp_path, red, limite=time.monotonic() - 1)
+    notas = _Notas([{"provincia_id": "50", "localidad": "Santa Rosa"}])
+    completar_notas(notas, g)
+    assert red.pedidos == 0 and notas.nota["siniestros"][0]["geo"]["pendiente"]

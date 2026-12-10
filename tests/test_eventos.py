@@ -420,3 +420,74 @@ def test_una_pregunta_adelantada_no_se_repite_cuando_el_candidato_suma_fichas(tm
                   en_paralelo=2)
     assert len(serie.mensajes) == 1
     assert varias.mensajes == serie.mensajes       # una sola vez, y con la misma pregunta que en serie
+
+
+# ------------------------------------------------------------------ corrida que se corta o se queda sin tiempo
+
+def _notas_con_casos_dudosos(tmp_path, casos):
+    """`casos` pares (nota completa, nota de solo título) de siniestros distintos: un desempate por par."""
+    notas = Notas(tmp_path / "notas.jsonl")
+    for i in range(casos):
+        dia = f"2026-{i + 1:02d}-10"   # lejos entre sí: cada título solo tiene de candidato a su par
+        for j, fuente in enumerate(["completo", "titulo"]):
+            f = {**BASE, "fecha_hecho": dia}
+            if fuente == "titulo":
+                f.update(confianza="baja", via=None, localidad=None, vehiculos=[], hora_franja="desconocida", geo=_geo(prov="90"))
+            notas.guardar_nota({"id_nota": f"n_{i}_{j}", "url": f"https://m{j}.com.ar/{i}", "medio": f"M{j}", "sitio": f"m{j}.com.ar",
+                                "publicada": f"{dia}T1{j}:00:00+00:00", "categoria": "siniestro", "fuente_texto": fuente,
+                                "siniestros": [f], "contexto": None})
+    return notas
+
+
+def test_las_decisiones_pagadas_quedan_guardadas_si_la_corrida_se_corta(tmp_path, monkeypatch):
+    import json
+
+    import pytest
+
+    monkeypatch.setattr(Desempate, "GUARDAR_CADA", 2)
+    notas = _notas_con_casos_dudosos(tmp_path, 6)
+
+    class _SeCorta(_ClaudeFalso):
+        def json(self, *a, **kw):
+            if self.llamadas == 5:
+                raise KeyboardInterrupt   # Actions corta el paso
+            return super().json(*a, **kw)
+
+    claude = _SeCorta({"mismo_evento": 1, "seguridad": "alta"})
+    rutas = dict(archivo=tmp_path / "eventos.jsonl", archivo_decisiones=tmp_path / "dec.json")
+    with pytest.raises(KeyboardInterrupt):
+        armar_eventos(notas, claude, log=lambda *a: None, **rutas)
+    assert len(json.loads((tmp_path / "dec.json").read_text(encoding="utf-8"))) == 5
+    assert not (tmp_path / "dec.json.tmp").exists()
+    # la corrida siguiente solo paga la que faltaba
+    claude2 = _ClaudeFalso({"mismo_evento": 1, "seguridad": "alta"})
+    eventos = armar_eventos(notas, claude2, log=lambda *a: None, **rutas)
+    assert claude2.llamadas == 1 and len(eventos) == 6
+
+
+def test_las_decisiones_se_guardan_cada_tanto_sin_esperar_al_final(tmp_path, monkeypatch):
+    import json
+
+    monkeypatch.setattr(Desempate, "GUARDAR_CADA", 2)
+    notas = _notas_con_casos_dudosos(tmp_path, 3)
+    d = Desempate(_ClaudeFalso({"mismo_evento": 1, "seguridad": "alta"}), archivo=tmp_path / "dec.json")
+    from radar_vial.eventos import fichas_de
+
+    agrupar(fichas_de(notas), d)   # sin llamar a guardar(): si el proceso muere acá, quedan 2 de las 3
+    assert len(json.loads((tmp_path / "dec.json").read_text(encoding="utf-8"))) == 2
+
+
+def test_pasado_el_limite_de_tiempo_no_se_pregunta_y_no_se_anota_decision(tmp_path):
+    import time
+
+    notas = _notas_con_casos_dudosos(tmp_path, 3)
+    rutas = dict(archivo=tmp_path / "eventos.jsonl", archivo_decisiones=tmp_path / "dec.json")
+    claude = _ClaudeFalso({"mismo_evento": 1, "seguridad": "alta"})
+    avisos = []
+    eventos = armar_eventos(notas, claude, log=avisos.append, limite=time.monotonic() - 1, **rutas)
+    # sin tiempo: lo dudoso queda aparte, la corrida termina y avisa
+    assert claude.llamadas == 0 and len(eventos) == 6
+    assert any("3 casos dudosos quedaron sin preguntar" in a for a in avisos)
+    # la corrida siguiente, con tiempo, los pregunta: no quedó anotado un "no" que nadie dio
+    eventos = armar_eventos(notas, claude, log=lambda *a: None, limite=time.monotonic() + 600, **rutas)
+    assert claude.llamadas == 3 and len(eventos) == 3

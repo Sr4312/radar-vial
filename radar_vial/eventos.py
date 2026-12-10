@@ -18,8 +18,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import threading
+import time
 from collections import Counter
 from datetime import date
 from functools import lru_cache
@@ -402,12 +404,20 @@ Respondé con el número del evento que es el mismo siniestro, o null si no es n
         "additionalProperties": False,
     }
 
-    def __init__(self, claude, titulos: dict[str, str] | None = None, archivo=ARCHIVO_DECISIONES):
+    GUARDAR_CADA = 25   # decisiones nuevas entre guardados: una corrida cortada pierde a lo sumo esas
+
+    def __init__(self, claude, titulos: dict[str, str] | None = None, archivo=ARCHIVO_DECISIONES,
+                 limite: float | None = None):
+        """`limite`: momento (`time.monotonic()`) a partir del cual ya no se pregunta: los casos dudosos que falten
+        quedan como siniestros aparte en esta corrida y se preguntan en la siguiente."""
         self.claude = claude
         self.titulos = titulos or {}
         self.archivo = archivo
+        self.limite = limite
         self.cache: dict[str, dict] = json.loads(archivo.read_text(encoding="utf-8")) if archivo.exists() else {}
         self.consultas = 0
+        self.salteados = 0      # casos dudosos que no se preguntaron por falta de tiempo
+        self._sin_guardar = 0
         self._lock = threading.Lock()   # `preguntar` se puede llamar desde varios hilos (recuperación histórica)
 
     @staticmethod
@@ -441,7 +451,13 @@ Respondé con el número del evento que es el mismo siniestro, o null si no es n
             return elegido
         if self.claude is None:  # sin API (pruebas o demo): no se fusiona lo dudoso
             return None
-        return self.preguntar(ficha, candidatos)
+        if self.limite is not None and time.monotonic() >= self.limite:
+            self.salteados += 1   # sin tiempo: evento aparte, sin anotar decisión (se pregunta en la próxima corrida)
+            return None
+        elegido = self.preguntar(ficha, candidatos)
+        if self._sin_guardar >= self.GUARDAR_CADA:
+            self.guardar()
+        return elegido
 
     @staticmethod
     def foto(candidatos: list[Evento]) -> list[tuple[str, list[dict]]]:
@@ -474,6 +490,7 @@ Respondé con el número del evento que es el mismo siniestro, o null si no es n
         elegido = candidatos[n - 1] if isinstance(n, int) and 1 <= n <= len(candidatos) and resp.get("seguridad") in ("alta", "media") else None
         with self._lock:
             self.consultas += 1
+            self._sin_guardar += 1
             self.cache[ficha["_clave"]] = {"elegido": anclas[n - 1] if elegido else None, "consultados": anclas,
                                            "seguridad": resp.get("seguridad")}
         return elegido
@@ -482,7 +499,10 @@ Respondé con el número del evento que es el mismo siniestro, o null si no es n
         self.archivo.parent.mkdir(parents=True, exist_ok=True)
         with self._lock:
             texto = json.dumps(self.cache, ensure_ascii=False, indent=0, sort_keys=True)
-        self.archivo.write_text(texto, encoding="utf-8")
+            self._sin_guardar = 0
+        tmp = self.archivo.with_name(self.archivo.name + ".tmp")   # una corrida cortada no deja el archivo por la mitad
+        tmp.write_text(texto, encoding="utf-8")
+        os.replace(tmp, self.archivo)
 
 
 # ------------------------------------------------------------------ desempates de a varios
@@ -637,21 +657,29 @@ def guardar(eventos: list[dict], archivo=ARCHIVO) -> None:
 
 
 def armar_eventos(notas, claude=None, titulos: dict[str, str] | None = None, log=print,
-                  archivo=ARCHIVO, archivo_decisiones=ARCHIVO_DECISIONES, en_paralelo: int = 1) -> list[dict]:
+                  archivo=ARCHIVO, archivo_decisiones=ARCHIVO_DECISIONES, en_paralelo: int = 1,
+                  limite: float | None = None) -> list[dict]:
     """Rehace todos los eventos a partir de las fichas guardadas, conservando ids. Devuelve los eventos.
 
-    Con `en_paralelo` mayor que 1, los casos dudosos se preguntan antes de a varios (`adelantar_desempates`)."""
-    desempate = Desempate(claude, titulos, archivo_decisiones)
-    if claude is not None and en_paralelo > 1:
-        adelantar_desempates(notas, desempate, en_paralelo, log=log)
-    fichas = fichas_de(notas)
-    eventos = agrupar(fichas, desempate)
+    Con `en_paralelo` mayor que 1, los casos dudosos se preguntan antes de a varios (`adelantar_desempates`).
+    `limite` (`time.monotonic()`): pasado ese momento no se pregunta más (ver `Desempate`)."""
+    desempate = Desempate(claude, titulos, archivo_decisiones, limite=limite)
+    try:
+        if claude is not None and en_paralelo > 1:
+            adelantar_desempates(notas, desempate, en_paralelo, log=log,
+                                 cortar=None if limite is None else lambda: time.monotonic() >= limite)
+        fichas = fichas_de(notas)
+        eventos = agrupar(fichas, desempate)
+    finally:
+        desempate.guardar()   # también si la corrida se corta: cada decisión es una consulta paga
     anteriores = cargar(archivo)
     ids = asignar_ids(eventos, anteriores)
     registros = [consolidar(ev, idv) for ev, idv in zip(eventos, ids)]
     guardar(registros, archivo)
-    desempate.guardar()
     multi = sum(1 for r in registros if r["n_fuentes"] > 1)
     log(f"Eventos: {len(registros)} siniestros a partir de {len(fichas)} fichas ({multi} con más de una fuente); "
         f"{desempate.consultas} desempates consultados a Claude.")
+    if desempate.salteados:
+        log(f"Eventos: {desempate.salteados} casos dudosos quedaron sin preguntar por falta de tiempo "
+            f"(siguen como siniestros aparte; se preguntan en la próxima corrida).")
     return registros
