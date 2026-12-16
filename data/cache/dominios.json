@@ -65,7 +65,7 @@
   "dominio": "11noticias.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:22:00.047080+00:00",
+  "revisado": "2026-12-16T04:37:50.228441+00:00",
   "sitemaps_noticias": []
  },
  "123.news": {
@@ -168,7 +168,7 @@
   "feeds": [
    "https://www.7enpunto.com/rss/noticias"
   ],
-  "revisado": "2026-12-06T18:11:40.002197+00:00",
+  "revisado": "2026-12-16T04:37:09.010390+00:00",
   "sitemaps_noticias": [
    "https://www.7enpunto.com/news_sitemap.xml"
   ]
@@ -280,7 +280,7 @@
   "feeds": [
    "https://aceroyroca.com/feed/"
   ],
-  "revisado": "2026-11-29T18:11:33.515462+00:00",
+  "revisado": "2026-12-16T04:42:22.855618+00:00",
   "sitemaps_noticias": []
  },
  "actualidadbonaerense.com": {
@@ -298,10 +298,9 @@
   "dominio": "actualidadesquina.com.ar",
   "error": null,
   "feeds": [
-   "https://actualidadesquina.com.ar/feed/",
-   "https://actualidadesquina.com.ar/comments/feed/"
+   "https://actualidadesquina.com.ar/feed/"
   ],
-  "revisado": "2026-11-23T21:42:27.507916+00:00",
+  "revisado": "2026-12-16T04:38:43.336450+00:00",
   "sitemaps_noticias": []
  },
  "actualidadjachallera.com.ar": {
@@ -321,7 +320,7 @@
   "dominio": "actualidadparana.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-06T18:10:40.396339+00:00",
+  "revisado": "2026-12-16T04:34:57.761049+00:00",
   "sitemaps_noticias": []
  },
  "actualidadtdf.com.ar": {
@@ -668,7 +667,7 @@
    "https://www.ambito.com/rss/home.xml",
    "https://www.ambito.com/rss/ultimas-noticias.xml"
   ],
-  "revisado": "2026-12-07T01:23:59.089452+00:00",
+  "revisado": "2026-12-16T04:36:16.180019+00:00",
   "sitemaps_noticias": [
    "https://www.ambito.com/sitemap-news.xml"
   ]
@@ -836,6 +835,17 @@
   "revisado": "2026-12-03T11:50:42.535247+00:00",
   "sitemaps_noticias": []
  },
+ "aquilanoticia.com": {
+  "base": "https://www.aquilanoticia.com",
+  "dominio": "aquilanoticia.com",
+  "error": null,
+  "feeds": [
+   "https://aquilanoticia.com/feed/",
+   "https://aquilanoticia.com/comments/feed/"
+  ],
+  "revisado": "2026-12-16T04:43:23.673411+00:00",
+  "sitemaps_noticias": []
+ },
  "arecociudad.com.ar": {
   "base": "https://www.arecociudad.com.ar",
   "dominio": "arecociudad.com.ar",
@@ -959,7 +969,7 @@
   "feeds": [
    "https://b15.com.mx/feed/"
   ],
-  "revisado": "2026-12-02T07:11:21.147660+00:00",
+  "revisado": "2026-12-16T04:34:41.172512+00:00",
   "sitemaps_noticias": []
  },
  "bacap.com.ar": {
@@ -1092,7 +1102,7 @@
   "dominio": "bhinfo.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-04T08:27:07.860785+00:00",
+  "revisado": "2026-12-16T04:37:55.932636+00:00",
   "sitemaps_noticias": []
  },
  "borderperiodismo.com": {
@@ -1148,6 +1158,14 @@
    "https://brujuladigital.net/sitemap-news.xml"
   ]
  },
+ "buzos.com.mx": {
+  "base": "",
+  "dominio": "buzos.com.mx",
+  "error": "la portada no responde",
+  "feeds": [],
+  "revisado": "2026-12-16T04:41:14.004103+00:00",
+  "sitemaps_noticias": []
+ },
  "bvcnoticias.com.ar": {
   "base": "https://www.bvcnoticias.com.ar",
   "dominio": "bvcnoticias.com.ar",
@@ -1165,7 +1183,7 @@
   "dominio": "c5n.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:28:14.242966+00:00",
+  "revisado": "2026-12-16T04:32:16.547856+00:00",
   "sitemaps_noticias": [
    "https://www.c5n.com/sitemap-news.xml"
   ]
@@ -1244,7 +1262,7 @@
   "dominio": "cambio2000.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-06T18:12:19.272343+00:00",
+  "revisado": "2026-12-16T04:31:58.179274+00:00",
   "sitemaps_noticias": []
  },
  "cambiodigitalnoticias.com": {
@@ -1366,7 +1384,7 @@
   "dominio": "capital24.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-11-26T14:49:19.027357+00:00",
+  "revisado": "2026-12-16T04:30:56.544339+00:00",
   "sitemaps_noticias": [
    "https://capital24.com.ar/news_sitemap.xml"
   ]
@@ -1401,7 +1419,7 @@
   "feeds": [
    "https://www.carlospazvivo.com/feed/"
   ],
-  "revisado": "2026-12-06T18:09:05.805198+00:00",
+  "revisado": "2026-12-16T04:31:12.148912+00:00",
   "sitemaps_noticias": [
    "https://www.carlospazvivo.com/news-sitemap.xml"
   ]
@@ -1488,6 +1506,14 @@
   "revisado": "2026-11-27T19:25:25.166611+00:00",
   "sitemaps_noticias": []
  },
+ "cazadordenoticias.com.ar": {
+  "base": "https://www.cazadordenoticias.com.ar",
+  "dominio": "cazadordenoticias.com.ar",
+  "error": null,
+  "feeds": [],
+  "revisado": "2026-12-16T04:40:03.415512+00:00",
+  "sitemaps_noticias": []
+ },
  "cba.gov.ar": {
   "base": "",
   "dominio": "cba.gov.ar",
@@ -1517,7 +1543,7 @@
   "feeds": [
    "https://cdg24.com.ar/feed/"
   ],
-  "revisado": "2026-11-29T18:03:59.208303+00:00",
+  "revisado": "2026-12-16T04:43:14.234348+00:00",
   "sitemaps_noticias": []
  },
  "cdnoticias.com": {
@@ -1596,7 +1622,7 @@
    "https://www.cfin.com.ar/feed/",
    "https://www.cfin.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-07T23:06:09.757736+00:00",
+  "revisado": "2026-12-16T04:33:32.999779+00:00",
   "sitemaps_noticias": []
  },
  "chacabucoenred.com": {
@@ -1935,6 +1961,18 @@
   "revisado": "2026-12-05T18:25:29.250097+00:00",
   "sitemaps_noticias": []
  },
+ "concordiadirecto.com": {
+  "base": "https://www.concordiadirecto.com",
+  "dominio": "concordiadirecto.com",
+  "error": null,
+  "feeds": [
+   "https://www.concordiadirecto.com/rss.xml"
+  ],
+  "revisado": "2026-12-16T04:35:11.282359+00:00",
+  "sitemaps_noticias": [
+   "https://concordiadirecto.com/news-sitemap.xml"
+  ]
+ },
  "confirmado.com.ar": {
   "base": "https://www.confirmado.com.ar",
   "dominio": "confirmado.com.ar",
@@ -1986,7 +2024,7 @@
   "feeds": [
    "https://cordoba.gob.ar/feed/"
   ],
-  "revisado": "2026-11-28T17:54:11.442422+00:00",
+  "revisado": "2026-12-16T04:41:21.643164+00:00",
   "sitemaps_noticias": []
  },
  "cordoba.mitelefe.com": {
@@ -1997,6 +2035,16 @@
    "https://cordoba.mitelefe.com/rss.xml"
   ],
   "revisado": "2026-12-15T07:02:33.272056+00:00",
+  "sitemaps_noticias": []
+ },
+ "cordobabn.com": {
+  "base": "https://www.cordobabn.com",
+  "dominio": "cordobabn.com",
+  "error": null,
+  "feeds": [
+   "https://www.cordobabn.com/rss/"
+  ],
+  "revisado": "2026-12-16T04:33:37.504833+00:00",
   "sitemaps_noticias": []
  },
  "cordobainteriorinforma.com": {
@@ -2015,7 +2063,7 @@
   "dominio": "corrientesaldia.info",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:26:38.050354+00:00",
+  "revisado": "2026-12-16T04:34:59.280870+00:00",
   "sitemaps_noticias": [
    "https://corrientesaldia.info/sitemap-news.xml"
   ]
@@ -2059,7 +2107,7 @@
   "dominio": "cristalurdi.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:27:22.831384+00:00",
+  "revisado": "2026-12-16T04:37:38.136823+00:00",
   "sitemaps_noticias": []
  },
  "criterioonline.com": {
@@ -2120,7 +2168,7 @@
   "feeds": [
    "https://www.cronista.com/arc/outboundfeeds/rss/?outputType=xml"
   ],
-  "revisado": "2026-12-06T18:12:39.519725+00:00",
+  "revisado": "2026-12-16T04:41:19.512477+00:00",
   "sitemaps_noticias": [
    "https://www.cronista.com/arc/outboundfeeds/sitemap-news-index/?outputType=xml",
    "https://www.cronista.com/arc/outboundfeeds/en/sitemap-news-index/?outputType=xml"
@@ -2375,7 +2423,7 @@
    "https://desarrollozonal.com/feed/",
    "https://desarrollozonal.com/comments/feed/"
   ],
-  "revisado": "2026-12-05T18:20:52.129403+00:00",
+  "revisado": "2026-12-16T04:38:36.002263+00:00",
   "sitemaps_noticias": [
    "https://www.desarrollozonal.com/news-sitemap.xml"
   ]
@@ -2405,7 +2453,7 @@
   "feeds": [
    "https://despertarentrerriano.com/feed/"
   ],
-  "revisado": "2026-12-06T18:06:49.711772+00:00",
+  "revisado": "2026-12-16T04:38:20.414618+00:00",
   "sitemaps_noticias": []
  },
  "diario-elmensajero.com.ar": {
@@ -2478,7 +2526,7 @@
   "feeds": [
    "https://www.diario7lagos.com.ar/rss/noticias"
   ],
-  "revisado": "2026-12-05T18:28:34.831039+00:00",
+  "revisado": "2026-12-16T04:32:07.137242+00:00",
   "sitemaps_noticias": [
    "https://www.diario7lagos.com.ar/news_sitemap.xml"
   ]
@@ -2539,7 +2587,7 @@
   "feeds": [
    "https://diariocastellanos.com.ar/feed"
   ],
-  "revisado": "2026-11-28T17:57:19.099122+00:00",
+  "revisado": "2026-12-16T04:43:23.557190+00:00",
   "sitemaps_noticias": []
  },
  "diariochaco.com": {
@@ -2579,7 +2627,17 @@
   "dominio": "diariocordoba.com",
   "error": "SSLError: HTTPSConnectionPool(host='diariocordoba.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotia",
   "feeds": [],
-  "revisado": "2026-11-30T22:51:35.303005+00:00",
+  "revisado": "2026-12-16T04:34:14.828215+00:00",
+  "sitemaps_noticias": []
+ },
+ "diariocorreo.pe": {
+  "base": "https://www.diariocorreo.pe",
+  "dominio": "diariocorreo.pe",
+  "error": null,
+  "feeds": [
+   "https://diariocorreo.pe/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "revisado": "2026-12-16T04:32:29.869909+00:00",
   "sitemaps_noticias": []
  },
  "diariocronica.com.ar": {
@@ -2601,7 +2659,7 @@
   "feeds": [
    "https://www.diariocuartopoder.com/feed/"
   ],
-  "revisado": "2026-11-22T17:30:08.883177+00:00",
+  "revisado": "2026-12-16T04:33:34.632968+00:00",
   "sitemaps_noticias": []
  },
  "diariodebatepregon.com": {
@@ -2739,7 +2797,7 @@
   "feeds": [
    "https://diarioelinformante.com.ar/feed/"
   ],
-  "revisado": "2026-11-30T22:53:49.855933+00:00",
+  "revisado": "2026-12-16T04:36:38.257833+00:00",
   "sitemaps_noticias": []
  },
  "diarioellibertador.com.ar": {
@@ -2750,7 +2808,7 @@
    "https://www.diarioellibertador.com.ar/feed/",
    "https://www.diarioellibertador.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-06T18:05:11.325919+00:00",
+  "revisado": "2026-12-16T04:35:57.393024+00:00",
   "sitemaps_noticias": []
  },
  "diarioelnorte.com.ar": {
@@ -2794,7 +2852,7 @@
   "dominio": "diarioepoca.com",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-05T18:23:57.280664+00:00",
+  "revisado": "2026-12-16T04:32:23.383970+00:00",
   "sitemaps_noticias": []
  },
  "diarioestrategia.cl": {
@@ -2933,7 +2991,7 @@
   "dominio": "diariolaopinion.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-11-28T17:50:17.644731+00:00",
+  "revisado": "2026-12-16T04:38:36.574608+00:00",
   "sitemaps_noticias": [
    "https://www.diariolaopinion.com.ar/sitemap-news.xml"
   ]
@@ -3053,7 +3111,7 @@
   "feeds": [
    "https://diariomendozasur.com/feed"
   ],
-  "revisado": "2026-12-07T23:13:37.747553+00:00",
+  "revisado": "2026-12-16T04:31:38.050489+00:00",
   "sitemaps_noticias": []
  },
  "diariondi.com": {
@@ -3120,7 +3178,7 @@
   "feeds": [
    "https://www.diariopopular.com.ar/rss/home.xml"
   ],
-  "revisado": "2026-12-07T23:05:54.975492+00:00",
+  "revisado": "2026-12-16T04:32:07.543943+00:00",
   "sitemaps_noticias": [
    "https://www.diariopopular.com.ar/sitemap-news.xml"
   ]
@@ -3171,7 +3229,7 @@
   "feeds": [
    "https://diariosanrafael.com.ar/feed/"
   ],
-  "revisado": "2026-12-05T18:19:51.221675+00:00",
+  "revisado": "2026-12-16T04:39:45.591903+00:00",
   "sitemaps_noticias": []
  },
  "diariosigloxxi.com": {
@@ -3335,7 +3393,7 @@
   "dominio": "diputadosbsas.com.ar",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-07T01:25:57.171145+00:00",
+  "revisado": "2026-12-16T04:42:46.650948+00:00",
   "sitemaps_noticias": []
  },
  "distritointerior.com.ar": {
@@ -3422,7 +3480,7 @@
   "feeds": [
    "https://eduardogerman.com/feed/"
   ],
-  "revisado": "2026-12-07T23:14:12.147047+00:00",
+  "revisado": "2026-12-16T04:42:25.075837+00:00",
   "sitemaps_noticias": []
  },
  "eju.tv": {
@@ -3444,7 +3502,7 @@
    "https://el-periodico.com.ar/rss/",
    "https://el-periodico.com.ar/rss.xml"
   ],
-  "revisado": "2026-12-05T18:17:16.373154+00:00",
+  "revisado": "2026-12-16T04:35:07.981349+00:00",
   "sitemaps_noticias": [
    "https://el-periodico.com.ar/sitemap-news.xml"
   ]
@@ -3483,7 +3541,7 @@
   "dominio": "elancasti.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:19:10.264621+00:00",
+  "revisado": "2026-12-16T04:34:58.296492+00:00",
   "sitemaps_noticias": [
    "https://www.elancasti.com.ar/sitemap-news.xml"
   ]
@@ -3538,7 +3596,7 @@
   "dominio": "elbonaerense.news",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-06T18:14:46.327820+00:00",
+  "revisado": "2026-12-16T04:38:51.514876+00:00",
   "sitemaps_noticias": [
    "https://www.elbonaerense.news/sitemap-index.php",
    "https://www.elbonaerense.news/sitemap-news.php"
@@ -3599,7 +3657,7 @@
   "feeds": [
    "https://elciudadanoweb.com/feed/"
   ],
-  "revisado": "2026-12-02T07:19:08.200295+00:00",
+  "revisado": "2026-12-16T04:39:45.846637+00:00",
   "sitemaps_noticias": []
  },
  "elcivismo.com.ar": {
@@ -3681,7 +3739,7 @@
   "feeds": [
    "https://elconurbano.com.ar/feed/"
   ],
-  "revisado": "2026-12-07T23:12:55.472334+00:00",
+  "revisado": "2026-12-16T04:35:02.483241+00:00",
   "sitemaps_noticias": [
    "https://www.elconurbano.com.ar/news-sitemap.xml"
   ]
@@ -3821,7 +3879,7 @@
   "feeds": [
    "https://www.eldiadecordoba.es/rss/"
   ],
-  "revisado": "2026-12-03T11:50:12.390905+00:00",
+  "revisado": "2026-12-16T04:33:52.740531+00:00",
   "sitemaps_noticias": []
  },
  "eldiadeescobar.com.ar": {
@@ -3957,7 +4015,7 @@
   "feeds": [
    "https://www.eldiariodelarepublica.com/rss/portada.xml"
   ],
-  "revisado": "2026-12-03T11:51:43.553004+00:00",
+  "revisado": "2026-12-16T04:36:27.729530+00:00",
   "sitemaps_noticias": [
    "https://www.eldiariodelarepublica.com/sitemap-news.xml"
   ]
@@ -4071,7 +4129,7 @@
   "feeds": [
    "https://articapiv3.eleco.com.ar/feed-notes"
   ],
-  "revisado": "2026-12-06T18:12:46.774307+00:00",
+  "revisado": "2026-12-16T04:42:16.087555+00:00",
   "sitemaps_noticias": [
    "https://www.eleco.com.ar/sitemap-news.xml"
   ]
@@ -4130,7 +4188,7 @@
    "https://eleditorplatense.com/rss/home.xml",
    "https://eleditorplatense.com/rss/ultimas-noticias.xml"
   ],
-  "revisado": "2026-12-02T07:10:26.193732+00:00",
+  "revisado": "2026-12-16T04:34:25.826115+00:00",
   "sitemaps_noticias": [
    "https://eleditorplatense.com/sitemap-news.xml"
   ]
@@ -4205,7 +4263,7 @@
    "https://elfuertediario.com.ar/feed/",
    "https://elfuertediario.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-03T11:56:22.160196+00:00",
+  "revisado": "2026-12-16T04:41:17.747016+00:00",
   "sitemaps_noticias": []
  },
  "elfundadoronline.com": {
@@ -4303,7 +4361,7 @@
   "dominio": "elliberal.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:20:41.311901+00:00",
+  "revisado": "2026-12-16T04:31:09.368443+00:00",
   "sitemaps_noticias": []
  },
  "ellitoral.com": {
@@ -4311,7 +4369,7 @@
   "dominio": "ellitoral.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:20:39.084649+00:00",
+  "revisado": "2026-12-16T04:33:59.082620+00:00",
   "sitemaps_noticias": [
    "https://www.ellitoral.com/sitemaps/sitemap_google_news.xml"
   ]
@@ -4325,7 +4383,7 @@
    "https://www.ellitoral.com.ar/rss.xml",
    "https://www.ellitoral.com.ar/rss/portada.xml"
   ],
-  "revisado": "2026-12-05T18:28:21.619816+00:00",
+  "revisado": "2026-12-16T04:31:41.907800+00:00",
   "sitemaps_noticias": [
    "https://www.ellitoral.com.ar/sitemaps_news.xml"
   ]
@@ -4362,6 +4420,16 @@
   ],
   "revisado": "2026-12-10T20:14:27.973764+00:00",
   "sitemaps_noticias": []
+ },
+ "elmostrador.cl": {
+  "base": "https://www.elmostrador.cl",
+  "dominio": "elmostrador.cl",
+  "error": null,
+  "feeds": [],
+  "revisado": "2026-12-16T04:42:08.954000+00:00",
+  "sitemaps_noticias": [
+   "https://www.elmostrador.cl/sitemap_news.xml"
+  ]
  },
  "elnacional.com.py": {
   "base": "https://www.elnacional.com.py",
@@ -4400,7 +4468,7 @@
   "dominio": "elnueve.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:19:13.850061+00:00",
+  "revisado": "2026-12-16T04:39:44.051647+00:00",
   "sitemaps_noticias": [
    "https://www.elnueve.com/_files/sitemaps/sitemap_news.xml"
   ]
@@ -4484,7 +4552,7 @@
   "dominio": "elocho.tv",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-04T08:28:31.580918+00:00",
+  "revisado": "2026-12-16T04:35:30.618942+00:00",
   "sitemaps_noticias": [
    "https://www.elocho.tv/sitemaps/sitemaps-googlenews.xml"
   ]
@@ -4608,7 +4676,7 @@
   "dominio": "elrosalenio.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-11-26T14:54:15.526374+00:00",
+  "revisado": "2026-12-16T04:31:52.989309+00:00",
   "sitemaps_noticias": []
  },
  "elsello.info": {
@@ -4710,7 +4778,7 @@
   "dominio": "eltiempodiario.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:17:01.598201+00:00",
+  "revisado": "2026-12-16T04:32:36.804771+00:00",
   "sitemaps_noticias": []
  },
  "eltinterodesalta.com": {
@@ -4769,7 +4837,7 @@
    "https://www.eltucumano.com/rss",
    "https://www.eltucumano.com/rss/"
   ],
-  "revisado": "2026-12-07T01:22:14.741635+00:00",
+  "revisado": "2026-12-16T04:31:01.730638+00:00",
   "sitemaps_noticias": []
  },
  "elvalleonline.com.ar": {
@@ -5016,7 +5084,7 @@
   "feeds": [
    "https://estasinformado.com.ar/feed/"
   ],
-  "revisado": "2026-12-07T23:13:25.922273+00:00",
+  "revisado": "2026-12-16T04:39:16.782083+00:00",
   "sitemaps_noticias": []
  },
  "estebanecheverria.gob.ar": {
@@ -5118,7 +5186,7 @@
   "feeds": [
    "https://facundoquiroga.com/feed/"
   ],
-  "revisado": "2026-12-07T23:11:17.061926+00:00",
+  "revisado": "2026-12-16T04:39:52.295497+00:00",
   "sitemaps_noticias": []
  },
  "faronoticias.com.ar": {
@@ -5147,7 +5215,7 @@
   "dominio": "fenix951.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:15:02.504788+00:00",
+  "revisado": "2026-12-16T04:33:34.744424+00:00",
   "sitemaps_noticias": []
  },
  "filo.news": {
@@ -5398,7 +5466,7 @@
   "dominio": "gnrnoticias.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:41:31.217190+00:00",
+  "revisado": "2026-12-16T04:36:01.197086+00:00",
   "sitemaps_noticias": []
  },
  "gobernantes.com": {
@@ -5731,25 +5799,19 @@
   ]
  },
  "infoblancosobrenegro.com": {
-  "base": "https://www.infoblancosobrenegro.com",
+  "base": "",
   "dominio": "infoblancosobrenegro.com",
-  "error": null,
-  "feeds": [
-   "https://www.infoblancosobrenegro.com/rss",
-   "https://www.infoblancosobrenegro.com/rss/"
-  ],
-  "revisado": "2026-12-05T18:17:00.586812+00:00",
+  "error": "la portada no responde",
+  "feeds": [],
+  "revisado": "2026-12-16T04:33:40.258972+00:00",
   "sitemaps_noticias": []
  },
  "infobonaerenses.com.ar": {
-  "base": "https://www.infobonaerenses.com.ar",
+  "base": "",
   "dominio": "infobonaerenses.com.ar",
-  "error": null,
-  "feeds": [
-   "https://www.infobonaerenses.com.ar/rss",
-   "https://www.infobonaerenses.com.ar/rss/"
-  ],
-  "revisado": "2026-12-08T21:39:44.991637+00:00",
+  "error": "la portada no responde",
+  "feeds": [],
+  "revisado": "2026-12-16T04:41:49.266349+00:00",
   "sitemaps_noticias": []
  },
  "infobrisas.com": {
@@ -5808,14 +5870,11 @@
   "sitemaps_noticias": []
  },
  "infocronos.com.ar": {
-  "base": "https://www.infocronos.com.ar",
+  "base": "",
   "dominio": "infocronos.com.ar",
-  "error": null,
-  "feeds": [
-   "https://www.infocronos.com.ar/rss",
-   "https://www.infocronos.com.ar/rss/"
-  ],
-  "revisado": "2026-12-03T11:59:42.921947+00:00",
+  "error": "la portada no responde",
+  "feeds": [],
+  "revisado": "2026-12-16T04:32:32.384952+00:00",
   "sitemaps_noticias": []
  },
  "infodelestero.com": {
@@ -5838,7 +5897,7 @@
    "https://infoeccos.com/feed/",
    "https://infoeccos.com/comments/feed/"
   ],
-  "revisado": "2026-11-27T19:19:13.958531+00:00",
+  "revisado": "2026-12-16T04:33:09.040140+00:00",
   "sitemaps_noticias": [
    "https://infoeccos.com/news-sitemap.xml"
   ]
@@ -5949,7 +6008,7 @@
   "feeds": [
    "https://infonoasalta.com.ar/feed/"
   ],
-  "revisado": "2026-12-07T23:08:11.094641+00:00",
+  "revisado": "2026-12-16T04:42:18.744026+00:00",
   "sitemaps_noticias": []
  },
  "infonogales.com": {
@@ -6013,10 +6072,8 @@
   "feeds": [
    "https://inforama.com.ar/feed/"
   ],
-  "revisado": "2026-12-05T18:20:44.377510+00:00",
-  "sitemaps_noticias": [
-   "https://inforama.com.ar/sitemap-news.xml"
-  ]
+  "revisado": "2026-12-16T04:32:53.713680+00:00",
+  "sitemaps_noticias": []
  },
  "informacionregional.com.ar": {
   "base": "https://www.informacionregional.com.ar",
@@ -6098,7 +6155,7 @@
   "dominio": "infovallefertil.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:39:16.123125+00:00",
+  "revisado": "2026-12-16T04:36:44.389682+00:00",
   "sitemaps_noticias": [
    "https://infovallefertil.com/news_sitemap.xml"
   ]
@@ -6128,7 +6185,7 @@
   "feeds": [
    "https://www.infozona.com.ar/feed/"
   ],
-  "revisado": "2026-12-05T18:28:49.521032+00:00",
+  "revisado": "2026-12-16T04:33:13.233778+00:00",
   "sitemaps_noticias": [
    "https://www.infozona.com.ar/news-sitemap.xml"
   ]
@@ -6214,13 +6271,13 @@
   "sitemaps_noticias": []
  },
  "junin24.com": {
-  "base": "https://junin24.com",
+  "base": "https://www.junin24.com",
   "dominio": "junin24.com",
   "error": null,
   "feeds": [
    "https://junin24.com/feed/"
   ],
-  "revisado": "2026-12-08T21:38:50.091151+00:00",
+  "revisado": "2026-12-16T04:32:04.930951+00:00",
   "sitemaps_noticias": [
    "https://junin24.com/sitemap-news.xml"
   ]
@@ -6338,7 +6395,7 @@
   "feeds": [
    "https://www.labrujula24.com/feed/"
   ],
-  "revisado": "2026-12-05T18:21:50.525220+00:00",
+  "revisado": "2026-12-16T04:37:53.583603+00:00",
   "sitemaps_noticias": [
    "https://www.labrujula24.com/sitemap-news.xml"
   ]
@@ -6391,7 +6448,7 @@
   "feeds": [
    "https://laciudadweb.com.ar/rss/"
   ],
-  "revisado": "2026-12-03T11:53:23.043967+00:00",
+  "revisado": "2026-12-16T04:34:00.254788+00:00",
   "sitemaps_noticias": []
  },
  "lacritica.com.ar": {
@@ -6519,7 +6576,7 @@
   "dominio": "lalupamedios.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-11-25T04:29:09.141338+00:00",
+  "revisado": "2026-12-16T04:37:23.618760+00:00",
   "sitemaps_noticias": [
    "https://lalupamedios.com.ar/news_sitemap.xml"
   ]
@@ -6598,9 +6655,9 @@
    "https://lanigua.com.mx/feed/",
    "https://lanigua.com.mx/comments/feed/"
   ],
-  "revisado": "2026-12-02T07:08:21.380416+00:00",
+  "revisado": "2026-12-16T04:35:22.085048+00:00",
   "sitemaps_noticias": [
-   "https://www.lanigua.com.mx/news-sitemap.xml"
+   "https://lanigua.com.mx/news-sitemap.xml"
   ]
  },
  "lanotasj.com.ar": {
@@ -6621,7 +6678,7 @@
   "feeds": [
    "https://lanoticia1apiv3.eleco.com.ar/feed-notes"
   ],
-  "revisado": "2026-12-06T18:08:20.356665+00:00",
+  "revisado": "2026-12-16T04:34:25.319156+00:00",
   "sitemaps_noticias": [
    "https://www.lanoticia1.com/sitemap.xml",
    "https://www.lanoticia1.com/sitemap-news.xml"
@@ -6632,7 +6689,7 @@
   "dominio": "lanueva.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:22:09.246441+00:00",
+  "revisado": "2026-12-16T04:31:18.180231+00:00",
   "sitemaps_noticias": [
    "https://www.lanueva.com/sitemap_news.xml"
   ]
@@ -6737,7 +6794,7 @@
   "feeds": [
    "https://lapalabradeezeiza.com.ar/feed/"
   ],
-  "revisado": "2026-12-05T18:26:01.063974+00:00",
+  "revisado": "2026-12-16T04:39:40.571314+00:00",
   "sitemaps_noticias": []
  },
  "lapampanoticias.com.ar": {
@@ -6779,7 +6836,7 @@
   "feeds": [
    "https://www.laplata1.com/sitemap_rss"
   ],
-  "revisado": "2026-12-08T21:35:23.090075+00:00",
+  "revisado": "2026-12-16T04:32:34.703174+00:00",
   "sitemaps_noticias": []
  },
  "lapoliticaonline.com": {
@@ -6819,12 +6876,20 @@
   "revisado": "2026-11-28T17:52:40.562979+00:00",
   "sitemaps_noticias": []
  },
+ "lapostaldemardelplata.com": {
+  "base": "https://www.lapostaldemardelplata.com",
+  "dominio": "lapostaldemardelplata.com",
+  "error": null,
+  "feeds": [],
+  "revisado": "2026-12-16T04:41:41.258706+00:00",
+  "sitemaps_noticias": []
+ },
  "lapostanoticias.com.ar": {
   "base": "https://www.lapostanoticias.com.ar",
   "dominio": "lapostanoticias.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:36:37.227409+00:00",
+  "revisado": "2026-12-16T04:30:58.232627+00:00",
   "sitemaps_noticias": []
  },
  "laprensafederal.com.ar": {
@@ -6971,7 +7036,7 @@
   "dominio": "lasrosasdigital.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-02T07:16:48.258966+00:00",
+  "revisado": "2026-12-16T04:33:20.950595+00:00",
   "sitemaps_noticias": [
    "http://lasrosasdigital.com.ar/news_sitemap.xml"
   ]
@@ -7033,7 +7098,7 @@
   "dominio": "launion.digital",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:16:19.657957+00:00",
+  "revisado": "2026-12-16T04:35:33.222002+00:00",
   "sitemaps_noticias": [
    "https://www.launion.digital/sitemapNews.xml"
   ]
@@ -7057,7 +7122,7 @@
    "https://laventanasanrafael.com.ar/feed/",
    "https://laventanasanrafael.com.ar/sitemap.rss"
   ],
-  "revisado": "2026-12-05T18:19:05.578110+00:00",
+  "revisado": "2026-12-16T04:34:34.417582+00:00",
   "sitemaps_noticias": []
  },
  "laverdadonline.com": {
@@ -7114,7 +7179,7 @@
   "feeds": [
    "https://lavozdelpuebloapiv3.eleco.com.ar/feed-notes"
   ],
-  "revisado": "2026-12-05T18:20:56.612920+00:00",
+  "revisado": "2026-12-16T04:37:39.631637+00:00",
   "sitemaps_noticias": [
    "https://www.lavozdelpueblo.com.ar/sitemap-news.xml"
   ]
@@ -7277,7 +7342,7 @@
   "dominio": "lt7noticias.com",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-06T18:14:42.211618+00:00",
+  "revisado": "2026-12-16T04:31:45.415265+00:00",
   "sitemaps_noticias": []
  },
  "lt9.com.ar": {
@@ -7401,7 +7466,7 @@
   "dominio": "m.campananoticias.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-05T18:28:25.335342+00:00",
+  "revisado": "2026-12-16T04:36:33.102214+00:00",
   "sitemaps_noticias": []
  },
  "madrynahora.com": {
@@ -7532,7 +7597,7 @@
   "feeds": [
    "https://www.mediosaz.com/feed.xml"
   ],
-  "revisado": "2026-12-07T23:09:36.992769+00:00",
+  "revisado": "2026-12-16T04:36:31.191802+00:00",
   "sitemaps_noticias": [
    "https://www.mediosaz.com/news-sitemap.xml"
   ]
@@ -7564,7 +7629,7 @@
    "https://mediosrioja.com.ar/feed/",
    "https://mediosrioja.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-05T18:26:03.329732+00:00",
+  "revisado": "2026-12-16T04:33:59.849760+00:00",
   "sitemaps_noticias": [
    "https://www.mediosrioja.com.ar/news-sitemap.xml"
   ]
@@ -7617,7 +7682,7 @@
   "dominio": "mendovoz.com",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-05T18:20:01.907087+00:00",
+  "revisado": "2026-12-16T04:37:44.264885+00:00",
   "sitemaps_noticias": []
  },
  "mendoza24.com.ar": {
@@ -7679,7 +7744,7 @@
   "dominio": "mi8.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-07T23:07:41.873708+00:00",
+  "revisado": "2026-12-16T04:40:08.571618+00:00",
   "sitemaps_noticias": [
    "https://mi8.com.ar/news-sitemap.xml"
   ]
@@ -7791,7 +7856,7 @@
    "https://www.miradorprovincial.com/feed/",
    "https://www.miradorprovincial.com/comments/feed/"
   ],
-  "revisado": "2026-12-05T18:17:15.831403+00:00",
+  "revisado": "2026-12-16T04:33:12.475613+00:00",
   "sitemaps_noticias": [
    "https://www.miradorprovincial.com/news-sitemap.xml"
   ]
@@ -7801,7 +7866,7 @@
   "dominio": "miraelnorte.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-07T23:10:30.404766+00:00",
+  "revisado": "2026-12-16T04:36:58.297045+00:00",
   "sitemaps_noticias": []
  },
  "misiones.gob.ar": {
@@ -7841,7 +7906,7 @@
    "https://www.misionesopina.com.ar/comments/feed/",
    "https://www.misionesopina.com.ar/sitemap.rss"
   ],
-  "revisado": "2026-12-05T18:24:58.116373+00:00",
+  "revisado": "2026-12-16T04:32:14.518981+00:00",
   "sitemaps_noticias": []
  },
  "mnews.com.ar": {
@@ -7849,7 +7914,7 @@
   "dominio": "mnews.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:33:32.148533+00:00",
+  "revisado": "2026-12-16T04:38:14.785369+00:00",
   "sitemaps_noticias": []
  },
  "momarandu.com": {
@@ -7857,7 +7922,7 @@
   "dominio": "momarandu.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-11-20T12:52:38.235637+00:00",
+  "revisado": "2026-12-16T04:36:01.428377+00:00",
   "sitemaps_noticias": []
  },
  "montecaserosonline.com": {
@@ -7875,7 +7940,7 @@
   "dominio": "montemaizmira.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:37:37.904761+00:00",
+  "revisado": "2026-12-16T04:44:06.408154+00:00",
   "sitemaps_noticias": []
  },
  "monterizos.com.ar": {
@@ -8058,17 +8123,12 @@
   "sitemaps_noticias": []
  },
  "newsdigitales.com": {
-  "base": "https://www.newsdigitales.com",
+  "base": "",
   "dominio": "newsdigitales.com",
-  "error": null,
-  "feeds": [
-   "https://www.newsdigitales.com/rss",
-   "https://www.newsdigitales.com/rss/"
-  ],
-  "revisado": "2026-12-06T18:13:45.406543+00:00",
-  "sitemaps_noticias": [
-   "https://www.newsdigitales.com/sitemap.xml"
-  ]
+  "error": "la portada no responde",
+  "feeds": [],
+  "revisado": "2026-12-16T04:41:14.683736+00:00",
+  "sitemaps_noticias": []
  },
  "nexofin.com": {
   "base": "https://www.nexofin.com",
@@ -8136,7 +8196,7 @@
   "dominio": "nortecorrientes.com",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-06T18:12:14.001982+00:00",
+  "revisado": "2026-12-16T04:31:12.060593+00:00",
   "sitemaps_noticias": []
  },
  "norteinforma.com.ar": {
@@ -8177,6 +8237,14 @@
   "error": null,
   "feeds": [],
   "revisado": "2026-11-22T17:29:41.907519+00:00",
+  "sitemaps_noticias": []
+ },
+ "noticias.chubut.gob.ar": {
+  "base": "https://noticias.chubut.gob.ar",
+  "dominio": "noticias.chubut.gob.ar",
+  "error": null,
+  "feeds": [],
+  "revisado": "2026-12-16T04:42:48.185473+00:00",
   "sitemaps_noticias": []
  },
  "noticias.iruya.com": {
@@ -8239,6 +8307,14 @@
    "https://noticiasciudadanas.com/sitemap_index.xml"
   ]
  },
+ "noticiascol.com": {
+  "base": "",
+  "dominio": "noticiascol.com",
+  "error": "RetryError: HTTPSConnectionPool(host='noticiascol.com', port=443): Max retries exceeded with url: / (Caused by ResponseError('too many 429 error responses'))",
+  "feeds": [],
+  "revisado": "2026-12-16T04:33:16.763821+00:00",
+  "sitemaps_noticias": []
+ },
  "noticiascoopercom.co": {
   "base": "https://www.noticiascoopercom.co",
   "dominio": "noticiascoopercom.co",
@@ -8298,7 +8374,7 @@
   "dominio": "noticiasdebariloche.com.ar",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-05T18:22:10.743263+00:00",
+  "revisado": "2026-12-16T04:34:53.184415+00:00",
   "sitemaps_noticias": []
  },
  "noticiasdel6.com": {
@@ -8459,7 +8535,7 @@
   "feeds": [
    "https://www.noticiasradioreflejos.com.ar/2021/feed/"
   ],
-  "revisado": "2026-12-05T18:28:42.460441+00:00",
+  "revisado": "2026-12-16T04:36:40.476512+00:00",
   "sitemaps_noticias": []
  },
  "noticiasrionegro.com.ar": {
@@ -8478,7 +8554,7 @@
   "dominio": "noticiastornquist.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-08T21:34:48.899443+00:00",
+  "revisado": "2026-12-16T04:31:29.305582+00:00",
   "sitemaps_noticias": []
  },
  "noticiero9.com.ar": {
@@ -8553,7 +8629,7 @@
   "dominio": "novalaplata.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-07T23:07:25.292988+00:00",
+  "revisado": "2026-12-16T04:34:40.018329+00:00",
   "sitemaps_noticias": []
  },
  "novasalta.com": {
@@ -8742,7 +8818,7 @@
   "feeds": [
    "https://www.pagina12.com.ar/arc/outboundfeeds/rss/?outputType=xml"
   ],
-  "revisado": "2026-12-08T21:36:43.882817+00:00",
+  "revisado": "2026-12-16T04:32:58.020007+00:00",
   "sitemaps_noticias": [
    "https://www.pagina12.com.ar/arc/outboundfeeds/breakingnews-sitemap.xml",
    "https://www.pagina12.com.ar/arc/outboundfeeds/breakingnews-short.xml"
@@ -8937,7 +9013,7 @@
   "feeds": [
    "https://www.perfil.com/feed"
   ],
-  "revisado": "2026-12-05T18:26:56.070895+00:00",
+  "revisado": "2026-12-16T04:36:02.585651+00:00",
   "sitemaps_noticias": [
    "https://www.perfil.com/sitemap/news.xml"
   ]
@@ -8983,6 +9059,18 @@
   "feeds": [],
   "revisado": "2026-12-15T07:06:59.345316+00:00",
   "sitemaps_noticias": []
+ },
+ "peruconstruye.net": {
+  "base": "https://www.peruconstruye.net",
+  "dominio": "peruconstruye.net",
+  "error": null,
+  "feeds": [
+   "https://peruconstruye.net/feed/"
+  ],
+  "revisado": "2026-12-16T04:42:48.288396+00:00",
+  "sitemaps_noticias": [
+   "https://www.peruconstruye.net/news-sitemap.xml"
+  ]
  },
  "pescare.com.ar": {
   "base": "https://www.pescare.com.ar",
@@ -9273,7 +9361,7 @@
   "feeds": [
    "https://www.presentenoticias.com/rss/noticias"
   ],
-  "revisado": "2026-12-08T21:35:09.201138+00:00",
+  "revisado": "2026-12-16T04:35:47.359582+00:00",
   "sitemaps_noticias": [
    "https://www.presentenoticias.com/sitemap.xml",
    "https://www.presentenoticias.com/news_sitemap.xml"
@@ -9553,7 +9641,7 @@
   "feeds": [
    "https://qznoticiasapiv3.eleco.com.ar/feed-notes"
   ],
-  "revisado": "2026-12-05T18:21:38.483574+00:00",
+  "revisado": "2026-12-16T04:40:00.612628+00:00",
   "sitemaps_noticias": [
    "https://www.qznoticias.com/sitemap.xml",
    "https://www.qznoticias.com/sitemap-news.xml"
@@ -9570,6 +9658,16 @@
   "sitemaps_noticias": [
    "https://www.r2820.com/news_sitemap.xml"
   ]
+ },
+ "radio.unr.edu.ar": {
+  "base": "https://radio.unr.edu.ar",
+  "dominio": "radio.unr.edu.ar",
+  "error": null,
+  "feeds": [
+   "https://radio.unr.edu.ar/feed/"
+  ],
+  "revisado": "2026-12-16T04:42:30.533342+00:00",
+  "sitemaps_noticias": []
  },
  "radio10mardelplata.com.ar": {
   "base": "https://www.radio10mardelplata.com.ar",
@@ -9699,7 +9797,7 @@
   "dominio": "radiodos.com.ar",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-06T18:06:20.675122+00:00",
+  "revisado": "2026-12-16T04:36:27.071284+00:00",
   "sitemaps_noticias": []
  },
  "radioeme.com": {
@@ -9720,7 +9818,7 @@
    "https://www.radioestacion.com.ar/feed/",
    "https://www.radioestacion.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-05T18:21:24.755001+00:00",
+  "revisado": "2026-12-16T04:34:48.901359+00:00",
   "sitemaps_noticias": []
  },
  "radiofonica.com": {
@@ -9796,7 +9894,7 @@
    "https://radiolaplata.com.ar/comments/feed/",
    "https://www.radiolaplata.com.ar/rss.xml"
   ],
-  "revisado": "2026-12-04T08:26:51.774340+00:00",
+  "revisado": "2026-12-16T04:34:34.842335+00:00",
   "sitemaps_noticias": []
  },
  "radiolv11.com.ar": {
@@ -9804,7 +9902,7 @@
   "dominio": "radiolv11.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-07T23:06:17.240177+00:00",
+  "revisado": "2026-12-16T04:31:50.114820+00:00",
   "sitemaps_noticias": []
  },
  "radiomagallanes.cl": {
@@ -9852,13 +9950,11 @@
   ]
  },
  "radionacional.com.ar": {
-  "base": "https://www.radionacional.com.ar",
+  "base": "",
   "dominio": "radionacional.com.ar",
-  "error": null,
-  "feeds": [
-   "https://www.radionacional.com.ar/feed/"
-  ],
-  "revisado": "2026-12-08T21:36:11.581083+00:00",
+  "error": "TooManyRedirects: Exceeded 30 redirects.",
+  "feeds": [],
+  "revisado": "2026-12-16T04:43:16.407892+00:00",
   "sitemaps_noticias": []
  },
  "radionatagala.com": {
@@ -9868,7 +9964,7 @@
   "feeds": [
    "https://radionatagala.com/feed/"
   ],
-  "revisado": "2026-11-26T14:48:06.678558+00:00",
+  "revisado": "2026-12-16T04:37:25.322495+00:00",
   "sitemaps_noticias": []
  },
  "radiopaulina.cl": {
@@ -10064,6 +10160,18 @@
   "revisado": "2026-11-30T22:53:51.359949+00:00",
   "sitemaps_noticias": []
  },
+ "realiconoticias.com.ar": {
+  "base": "https://www.realiconoticias.com.ar",
+  "dominio": "realiconoticias.com.ar",
+  "error": null,
+  "feeds": [
+   "https://realiconoticias.com.ar/feed.xml"
+  ],
+  "revisado": "2026-12-16T04:32:36.771573+00:00",
+  "sitemaps_noticias": [
+   "https://www.realiconoticias.com.ar/news-sitemap.xml"
+  ]
+ },
  "realidadsm.com": {
   "base": "https://www.realidadsm.com",
   "dominio": "realidadsm.com",
@@ -10125,7 +10233,7 @@
   "dominio": "redboing.com",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-07T23:09:30.500137+00:00",
+  "revisado": "2026-12-16T04:38:16.215462+00:00",
   "sitemaps_noticias": []
  },
  "redpanorama.com.ar": {
@@ -10177,7 +10285,7 @@
   "dominio": "renacerfm.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-02T07:16:32.390925+00:00",
+  "revisado": "2026-12-16T04:42:50.405396+00:00",
   "sitemaps_noticias": [
    "https://renacerfm.com.ar/news_sitemap.xml"
   ]
@@ -10198,7 +10306,7 @@
   "dominio": "republicadecorrientes.com",
   "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-07T01:23:18.118547+00:00",
+  "revisado": "2026-12-16T04:30:55.528236+00:00",
   "sitemaps_noticias": []
  },
  "resumenpolicial.com.ar": {
@@ -10263,7 +10371,7 @@
   "feeds": [
    "https://www.revistagente.com/feed/"
   ],
-  "revisado": "2026-12-07T23:09:52.126342+00:00",
+  "revisado": "2026-12-16T04:31:00.358771+00:00",
   "sitemaps_noticias": []
  },
  "revistamercado.do": {
@@ -10483,6 +10591,19 @@
    "https://rumoresdepehuajo.com.ar/news_sitemap.xml"
   ]
  },
+ "rutadeltransporte.com": {
+  "base": "https://www.rutadeltransporte.com",
+  "dominio": "rutadeltransporte.com",
+  "error": null,
+  "feeds": [
+   "https://www.rutadeltransporte.com/rss.xml",
+   "https://www.rutadeltransporte.com/rss/"
+  ],
+  "revisado": "2026-12-16T04:39:23.154809+00:00",
+  "sitemaps_noticias": [
+   "https://www.rutadeltransporte.com/sitemaps/sitemap-news.xml"
+  ]
+ },
  "saavedraonline.com.ar": {
   "base": "https://www.saavedraonline.com.ar",
   "dominio": "saavedraonline.com.ar",
@@ -10650,11 +10771,11 @@
   "sitemaps_noticias": []
  },
  "semanariodejunin.com.ar": {
-  "base": "https://www.semanariodejunin.com.ar",
+  "base": "",
   "dominio": "semanariodejunin.com.ar",
-  "error": null,
+  "error": "la portada no responde",
   "feeds": [],
-  "revisado": "2026-12-06T18:11:35.472391+00:00",
+  "revisado": "2026-12-16T04:37:41.587142+00:00",
   "sitemaps_noticias": []
  },
  "semanariolaprensa.com": {
@@ -10890,6 +11011,18 @@
    "https://www.subrayado.com.uy/sitemap-news.xml"
   ]
  },
+ "sudoesteba.com": {
+  "base": "https://www.sudoesteba.com",
+  "dominio": "sudoesteba.com",
+  "error": null,
+  "feeds": [
+   "https://www.sudoesteba.com/rss",
+   "https://www.sudoesteba.com/rss/",
+   "https://www.sudoesteba.com/rss/portada.xml"
+  ],
+  "revisado": "2026-12-16T04:36:22.334216+00:00",
+  "sitemaps_noticias": []
+ },
  "sunchaleshoy.com.ar": {
   "base": "https://www.sunchaleshoy.com.ar",
   "dominio": "sunchaleshoy.com.ar",
@@ -11043,6 +11176,16 @@
   "revisado": "2026-12-15T07:04:32.906761+00:00",
   "sitemaps_noticias": []
  },
+ "teleprensa.com": {
+  "base": "https://www.teleprensa.com",
+  "dominio": "teleprensa.com",
+  "error": null,
+  "feeds": [
+   "https://www.teleprensa.com/rss/"
+  ],
+  "revisado": "2026-12-16T04:33:41.760151+00:00",
+  "sitemaps_noticias": []
+ },
  "telesoldiario.com": {
   "base": "https://www.telesoldiario.com",
   "dominio": "telesoldiario.com",
@@ -11058,7 +11201,7 @@
   "dominio": "tendenciadenoticias.com.ar",
   "error": null,
   "feeds": [],
-  "revisado": "2026-12-06T18:12:44.539093+00:00",
+  "revisado": "2026-12-16T04:35:13.082828+00:00",
   "sitemaps_noticias": []
  },
  "tenemosnoticias.com": {
@@ -11291,7 +11434,7 @@
    "https://tucumandespierta.com/feed/",
    "https://tucumandespierta.com/comments/feed/"
   ],
-  "revisado": "2026-12-04T08:30:41.341583+00:00",
+  "revisado": "2026-12-16T04:34:47.286890+00:00",
   "sitemaps_noticias": [
    "https://www.tucumandespierta.com/sitemap-news.xml"
   ]
@@ -11304,7 +11447,7 @@
    "https://tucumandigital.com.ar/feed/",
    "https://tucumandigital.com.ar/comments/feed/"
   ],
-  "revisado": "2026-12-03T11:56:49.565306+00:00",
+  "revisado": "2026-12-16T04:31:28.037570+00:00",
   "sitemaps_noticias": []
  },
  "tucumannoticias.com.ar": {
@@ -11391,7 +11534,7 @@
    "https://www.unosantafe.com.ar/rss/home.xml",
    "https://www.unosantafe.com.ar/rss/ultimas-noticias.xml"
   ],
-  "revisado": "2026-12-05T18:27:02.226172+00:00",
+  "revisado": "2026-12-16T04:33:50.264603+00:00",
   "sitemaps_noticias": [
    "https://www.unosantafe.com.ar/sitemap-news.xml"
   ]
@@ -11528,6 +11671,16 @@
   "sitemaps_noticias": [
    "https://viapais.com.ar/sitemaps/index_news.xml",
    "https://viapais.com.ar/sitemaps/sitemap_google_news.xml"
+  ]
+ },
+ "vientostucumanos.com.ar": {
+  "base": "https://www.vientostucumanos.com.ar",
+  "dominio": "vientostucumanos.com.ar",
+  "error": null,
+  "feeds": [],
+  "revisado": "2026-12-16T04:33:24.130471+00:00",
+  "sitemaps_noticias": [
+   "http://vientostucumanos.com.ar/news_sitemap.xml"
   ]
  },
  "villamariavivo.com": {
@@ -11691,7 +11844,7 @@
    "https://xn--diariocaada-8db.com/feed/",
    "https://xn--diariocaada-8db.com/comments/feed/"
   ],
-  "revisado": "2026-11-29T18:04:55.798519+00:00",
+  "revisado": "2026-12-16T04:35:26.399105+00:00",
   "sitemaps_noticias": []
  },
  "xn--lamaanaonline-lkb.com.ar": {
@@ -11800,7 +11953,7 @@
   "feeds": [
    "https://www.zonanortehoy.com/files/rss/ultimas-noticias.xml"
   ],
-  "revisado": "2026-12-07T23:14:44.803205+00:00",
+  "revisado": "2026-12-16T04:37:00.114093+00:00",
   "sitemaps_noticias": []
  },
  "zonanortevision.com.ar": {
